@@ -29,7 +29,7 @@
       document.getElementById("res").innerText = " Waiting for response...";
 
       try {
-        const response = await fetch("http://localhost:3000/ask", {
+        const response = await fetch("https://gemini-web-app-dnzh.onrender.com/ask", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ question })
