@@ -1,0 +1,121 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+/* Background */
+body {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at top, #1f2933, #0b0f14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e5e7eb;
+}
+
+/* Main container – WIDER */
+.container {
+  width: 900px;               /* ⬅️ increased width */
+  max-width: 98%;
+  background: rgba(30, 30, 30, 0.88);
+  backdrop-filter: blur(16px);
+  border-radius: 28px;
+  padding: 48px;
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Heading */
+h1 {
+  margin: 0 0 32px 0;
+  font-size: 2.7rem;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Input section */
+.input-area {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+/* Input */
+input#q {
+  flex: 1;
+  padding: 18px 24px;
+  border-radius: 18px;
+  border: 1px solid #2f3440;
+  background: #0f172a;
+  color: #e5e7eb;
+  font-size: 1.1rem;
+  outline: none;
+}
+
+/* Button */
+button {
+  padding: 18px 30px;
+  border-radius: 18px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #fff;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(56, 189, 248, 0.45);
+}
+
+/* Response area – WIDER & TALLER */
+.response-area {
+  width: 100%;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  border-radius: 22px;
+  padding: 28px 30px;
+  min-height: 220px;
+  max-height: 420px;
+  overflow-y: auto;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Response text */
+pre#res {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: #e5e7eb;
+}
+
+/* Scrollbar */
+.response-area::-webkit-scrollbar {
+  width: 9px;
+}
+
+.response-area::-webkit-scrollbar-thumb {
+  background: linear-gradient(#38bdf8, #6366f1);
+  border-radius: 8px;
+}
+
+/* Mobile fallback */
+@media (max-width: 900px) {
+  .container {
+    width: 100%;
+    border-radius: 0;
+    height: 100vh;
+  }
+}

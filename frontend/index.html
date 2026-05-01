@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ask Me Anything 🤖</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h1>Ask Me Anything 🤖</h1>
+
+    <div class="input-area">
+      <input id="q" type="text" placeholder="Type your question here..." />
+      <button onclick="ask()">Ask</button>
+    </div>
+
+    <div class="response-area">
+      <pre id="res"></pre>
+    </div>
+  </div>
+
+  <script>
+    async function ask() {
+      const question = document.getElementById("q").value;
+      if (!question) return alert("Please enter a question!");
+
+      document.getElementById("res").innerText = " Waiting for response...";
+
+      try {
+        const response = await fetch("http://localhost:3000/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+        const data = await response.json();
+        document.getElementById("res").innerText = data.text || "No response from API.";
+      } catch (err) {
+        document.getElementById("res").innerText = " Error: " + err;
+      }
+    }
+  </script>
+</body>
+</html>
